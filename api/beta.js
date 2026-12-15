@@ -7,5 +7,5 @@ export default async function handler(req, res) {
   const got = String((req.query && req.query.word) || '').trim().toLowerCase();
   if (!want) return res.status(503).json({ ok: false, error: 'The beta is closed for the moment.' });
   if (!got || got !== want) return res.status(401).json({ ok: false, error: 'That is not the word. Ask Jared for it.' });
-  return res.status(200).json({ ok: true, link: 'https://testflight.apple.com/join/56VXDjSd' });
+  return res.status(200).json({ ok: true, link: 'https://testflight.apple.com/join/6YQyc1Bz' });
 }

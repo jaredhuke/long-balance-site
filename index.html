@@ -2,627 +2,548 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Long Balance — Book One: Survive</title>
-<meta name="description" content="The first of three. A survival-to-civilization game for iPhone, iPad, Mac and Apple Vision Pro. Take what the valley gives, and give it back — or your grandchildren inherit a ruin.">
-<meta property="og:title" content="The Long Balance — Book One: Survive">
-<meta property="og:description" content="Take, and give back. Cut every tree and the rain that the forest sponged now strips your soil. Nine valleys, each with its own weather, plants and beasts.">
-<meta property="og:image" content="/hero-forest.jpg?v=2">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Long Balance: Survive</title>
+<meta name="description" content="You wake in the mud on a riverbank with no clothes, no tools and one wet book. A wilderness survival game for iPhone, iPad, Mac and Apple Vision Pro.">
+<meta property="og:title" content="The Long Balance: Survive">
+<meta property="og:description" content="Nature owes you nothing. A wilderness survival game for iPhone, iPad, Mac and Apple Vision Pro.">
+<meta property="og:image" content="https://www.thelongbalance.com/s/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.thelongbalance.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14140F" media="(prefers-color-scheme: dark)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0B09">
+<link rel="icon" type="image/png" href="/s/icon.png">
+<link rel="apple-touch-icon" href="/s/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-  /* THE LIGHT PALETTE IS THE COMPLETE ONE, on bare :root, so the un-stamped default
-     always resolves. Dark redefines only the tokens. */
+  /* One dark look, on purpose: the page is lit the way the game is, by one fire. */
   :root{
-    --paper:#F4F1EA; --leaf:#FAF7EE; --panel:#ECE7D9; --ink:#22201A; --ink-soft:#68624F;
-    --gold:#6F5E33; --celadon:#7A9476; --hair:#CFC8B4; --edge:rgba(34,32,26,.08);
-    --veil-a:rgba(244,241,234,.95); --veil-b:rgba(244,241,234,.5);
-    --veil-c:rgba(244,241,234,0); --veil-d:rgba(244,241,234,.93);
-    --veil-glow:rgba(244,241,234,.92);
-    --serif:'Spectral', Charter, Georgia, 'Times New Roman', serif;
-    --sans:'Archivo', -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --paper:#14140F; --leaf:#1B1B15; --panel:#22221A; --ink:#F0EADA; --ink-soft:#A79C82;
-      --gold:#C9A961; --celadon:#8FA98A; --hair:#3A3729; --edge:rgba(240,234,218,.10);
-      --veil-a:rgba(20,20,15,.94); --veil-b:rgba(20,20,15,.45);
-      --veil-c:rgba(20,20,15,0); --veil-d:rgba(20,20,15,.92);
-      --veil-glow:rgba(20,20,15,.92);
-    }
+    color-scheme:dark;
+    --night:#0E0B09; --earth:#1A1511; --edge:#352C24;
+    --bone:#EEE7DA; --ash:#B0A596; --ember:#E5694F; --ochre:#DDA64A;
+    --display:'Libre Caslon Display','Libre Caslon Text',Baskerville,Georgia,serif;
+    --text:'Libre Caslon Text',Baskerville,Georgia,serif;
+    --ui:'Instrument Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --gut:max(20px,env(safe-area-inset-left,0px),5vw);
+    --gap:clamp(88px,13vw,184px);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif);
-    font-weight:300; font-size:clamp(17px,1.05vw + 14px,20px); line-height:1.62}
-  /* height:auto — width/height attributes plus a CSS width will squash an image without it */
-  img{max-width:100%; height:auto; display:block}
-  a{color:inherit}
-  .wrap{max-width:74rem; margin:0 auto; padding:0 clamp(1.25rem,4vw,3rem)}
-  .narrow{max-width:46rem}
-  .eyebrow{font-family:var(--sans); font-weight:700; font-size:.7rem; letter-spacing:.22em;
-    text-transform:uppercase; color:var(--gold); margin:0 0 .9rem}
-  h1,h2,h3{font-weight:400; letter-spacing:-.012em; text-wrap:balance; margin:0}
-  h2{font-size:clamp(1.9rem,3.6vw,2.9rem); margin-bottom:1.1rem}
-  p{margin:0 0 1.15rem} p:last-child{margin-bottom:0}
-  .lede{font-size:1.16em} .soft{color:var(--ink-soft)}
-  .drop::first-letter{float:left; font-size:3.35em; line-height:.84; padding:.06em .09em 0 0; color:var(--gold)}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--bone);font:400 17px/1.6 var(--ui);overflow-x:clip}
+  img,video{display:block;max-width:100%;height:auto}
+  h1,h2,h3,p{margin:0}
+  h1,h2{font-family:var(--display);font-weight:400;line-height:1.02;text-wrap:balance;letter-spacing:-.01em}
+  h2{font-size:clamp(40px,6.2vw,84px)}
+  h3{font-family:var(--text);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.25}
+  a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+  :focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:4px}
+  .wrap{padding-inline:var(--gut);max-width:1480px;margin-inline:auto}
+  .lede{font-family:var(--text);font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:34em}
+  .dim{color:var(--ash)}
+  .stack>*+*{margin-top:22px}
+  section{margin-top:var(--gap)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:10px;
+    background:var(--ember);color:#1B0B06;font:600 17px/1 var(--ui);text-decoration:none;cursor:pointer;transition:background .15s}
+  .btn:hover{background:#F27E64}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn.quiet{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px var(--edge)}
+  .btn.quiet:hover{background:var(--earth)}
 
-  .hero{position:relative; overflow:hidden; background:var(--panel)}
-  .hero-img{width:100%; height:min(90vh,900px); object-fit:cover; object-position:50% 52%}
-  /* THE TYPE MUST WIN, ON ANY CROP. The old veil went transparent by a quarter of the way
-     down, and the hero is a tall image shown through object-fit:cover — so on a wide screen
-     the title landed on whatever the middle of the forest happened to be, and was lost in it.
-     The top band now holds to a fifth and fades over the next fifth, which is where the
-     title and its line actually sit. */
-  .hero-veil{position:absolute; inset:0; background:linear-gradient(180deg,
-    var(--veil-a) 0%, var(--veil-a) 20%, var(--veil-b) 40%,
-    var(--veil-c) 58%, var(--veil-c) 74%, var(--veil-d) 100%)}
-  .hero-copy{position:absolute; inset:0}
-  .hero-copy .wrap{padding-top:clamp(2.5rem,7vh,5rem)}
-  .title{font-size:clamp(2.6rem,7.4vw,5.2rem); line-height:1.02; margin:0 0 .5rem;
-    text-shadow:0 1px 26px var(--veil-glow), 0 1px 6px var(--veil-glow)}
-  /* was --ink-soft: a dilute grey over a photograph is the first thing to disappear */
-  .tag{font-size:clamp(1.05rem,1.9vw,1.5rem); font-style:italic; color:var(--ink);
-    max-width:28rem; margin:0; text-shadow:0 1px 20px var(--veil-glow), 0 1px 5px var(--veil-glow)}
-  .platforms{text-shadow:0 1px 18px var(--veil-glow)}
-  .hero-foot{position:absolute; left:0; right:0; bottom:0; padding-bottom:clamp(1.25rem,4vh,2.5rem)}
-  .platforms{font-family:var(--sans); font-weight:600; font-size:.74rem; letter-spacing:.16em;
-    text-transform:uppercase; color:var(--gold); margin:0}
+  /* the way in */
+  .hero{position:relative;margin:0;min-height:min(100svh,980px);display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+  .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+  .hero picture{z-index:-2;left:11%}
+  .hero picture img{object-fit:cover;object-position:78% 22%}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,var(--night) 11%,rgba(14,11,9,.45) 40%,transparent 60%),linear-gradient(0deg,var(--night) 0,transparent 30%)}
+  /* the fire is off the picture, below and to the left of the hands: this is its light moving */
+  .hero::after{content:"";position:absolute;z-index:-1;left:38%;bottom:-22%;width:62%;aspect-ratio:1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(240,140,60,.20),transparent);mix-blend-mode:screen;animation:fire 3.7s infinite ease-in-out}
+  @keyframes fire{0%,100%{opacity:.75}13%{opacity:1}27%{opacity:.62}44%{opacity:.95}58%{opacity:.7}76%{opacity:1}88%{opacity:.8}}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px;width:100%}
+  .mark{font-family:var(--display);font-size:24px;padding:4px 0;text-decoration:none;white-space:nowrap}
+  .top nav{display:flex;gap:28px;font-size:16px}
+  .top nav a{text-decoration:none;padding:10px 0}
+  .top nav a:hover{text-decoration:underline}
+  .hero .say{margin-top:auto;padding-block:40px clamp(44px,8vh,92px);width:100%}
+  .hero h1{font-size:clamp(54px,8.5vw,136px);line-height:.94;max-width:7.6em}
+  .hero .lede{margin-top:28px;max-width:27em}
+  .hero .go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+  .hero .terms{font-size:16px;max-width:25em;line-height:1.45}
 
-  section{padding:clamp(3.5rem,9vh,6.5rem) 0}
-  section + section{border-top:1px solid var(--hair)}
-  .alt{background:var(--leaf)}
+  /* the day */
+  .dayhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:40px}
+  .stage{position:relative;border-radius:14px;overflow:hidden;isolation:isolate;background:#0b0d10}
+  .stage>img{width:100%;height:clamp(300px,44vw,600px);object-fit:cover;object-position:50% 60%}
+  .stage .dusk,.stage .dark,.stage .hearth{position:absolute;inset:0;transition:opacity .7s ease;pointer-events:none}
+  .stage .dusk{background:linear-gradient(180deg,rgba(214,96,44,.55),rgba(92,30,24,.35));mix-blend-mode:multiply;opacity:0}
+  .stage .dark{background:#06070a;opacity:.12}
+  .stage .hearth{background:radial-gradient(circle at 51% 56%,rgba(255,196,110,.95) 0,rgba(240,130,50,.55) 1.4%,rgba(220,110,40,.2) 7%,transparent 17%);opacity:0}
+  .stage svg{position:absolute;inset:0 0 auto;width:100%;height:60%;overflow:visible}
+  #sun{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#F6C667;box-shadow:0 0 0 7px rgba(246,198,103,.18),0 0 46px 12px rgba(246,178,83,.5);transition:left .7s ease,top .7s ease,opacity .5s}
+  .stage .ends{position:absolute;left:5%;right:5%;top:64%;display:flex;justify-content:space-between;font-size:15px;text-shadow:0 1px 6px #000}
+  .stage .left{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 20px;font-family:var(--text);font-size:clamp(20px,2.3vw,30px);line-height:1.3;
+    background:linear-gradient(0deg,rgba(6,6,7,.86),transparent)}
+  .tasks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+  .task{display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:left;min-height:104px;padding:14px 16px;border-radius:10px;border:1px solid var(--edge);
+    background:var(--earth);color:var(--bone);font:500 16px/1.3 var(--ui);cursor:pointer;transition:background .15s,border-color .15s}
+  .task b{font:400 24px/1 var(--display);color:var(--ochre)}
+  .task:hover{border-color:#5b4a3a}
+  .task[aria-pressed=true]{background:#3A2814;border-color:var(--ochre)}
+  .after{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:20px}
+  .after p{flex:1 1 320px;font-size:16px}
 
-  figure{margin:0}
-  figure img{border:1px solid var(--hair); border-radius:14px; background:var(--panel);
-    box-shadow:0 1px 0 var(--edge), 0 18px 40px -28px rgba(0,0,0,.45)}
-  figcaption{padding-top:1rem}
-  figcaption h3{font-size:1.24rem; margin-bottom:.28rem}
-  figcaption p{margin:0; color:var(--ink-soft); font-size:.95em}
+  /* the coal */
+  .coal{position:relative}
+  .coal video{width:100%;height:min(88vh,56.25vw);min-height:420px;object-fit:cover}
+  .coal::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,var(--night) 0,rgba(14,11,9,.5) 26%,transparent 54%),linear-gradient(180deg,var(--night),transparent 16%)}
+  .coal .wrap{position:relative;z-index:1;margin-top:-150px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+  .coal .hold{position:absolute;z-index:2;top:22px;right:var(--gut);min-height:44px;padding:0 18px;font-size:15px;background:rgba(14,11,9,.7)}
 
-  .split{display:grid; gap:clamp(2rem,5vw,4rem); align-items:center; grid-template-columns:1fr}
-  @media(min-width:900px){ .split{grid-template-columns:1.1fr .9fr} }
-  .split.flip > *:first-child{order:2}
-  @media(max-width:899px){ .split.flip > *:first-child{order:0} }
-  .split p{max-width:30rem; color:var(--ink-soft)}
+  /* the views */
+  .views{display:grid;grid-template-columns:minmax(280px,5fr) minmax(0,8fr);gap:40px 64px;align-items:center}
+  .pick{display:grid;margin-top:34px}
+  .pick button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 0;border-top:1px solid var(--edge);color:var(--ash)}
+  .pick button:last-child{border-bottom:1px solid var(--edge)}
+  .pick button:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:4px}
+  .pick b{display:block;font:400 clamp(24px,2.3vw,32px)/1.2 var(--display)}
+  .pick span{display:none;margin-top:6px;max-width:30em;font-size:16px;line-height:1.5}
+  .pick [aria-selected=true]{color:var(--bone)}
+  .pick [aria-selected=true] span{display:block;color:var(--ash)}
+  .pick button:hover b{color:var(--bone)}
+  .frame{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--earth)}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+  .frame img.on{opacity:1}
 
-  .grid{display:grid; gap:clamp(2rem,4vw,3.25rem); grid-template-columns:1fr}
-  @media(min-width:720px){ .grid{grid-template-columns:repeat(2,1fr)} }
-  @media(min-width:1080px){ .grid{grid-template-columns:repeat(3,1fr)} }
-  .pair{display:grid; gap:clamp(1.5rem,3vw,2.5rem); grid-template-columns:1fr}
-  @media(min-width:720px){ .pair{grid-template-columns:repeat(2,1fr)} }
+  /* the book */
+  .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
+  .book .cover{border-radius:14px;width:100%}
+  .book .tree{border-radius:14px;margin-top:40px;width:100%}
 
-  .chain{display:grid; gap:1.4rem; margin-top:2.6rem; padding:0; list-style:none}
-  @media(min-width:800px){ .chain{grid-template-columns:repeat(4,1fr); gap:1.6rem} }
-  .chain b{display:block; font-family:var(--sans); font-weight:700; font-size:.68rem;
-    letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem}
-  .chain span{color:var(--ink-soft); font-size:.95em}
-  blockquote{margin:2.4rem 0 0; padding-left:1.4rem; border-left:3px solid var(--celadon);
-    font-size:1.22em; font-style:italic; max-width:36rem}
+  /* the cost of things */
+  .hands{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;background:var(--earth)}
+  .hands img{width:100%;height:100%;min-height:380px;object-fit:cover}
+  .hands .words{padding:clamp(48px,7vw,112px) clamp(24px,6vw,96px);align-self:center}
+  .hands .words>h3{margin-top:44px}
+  .hands .words>h3+p{margin-top:10px;color:var(--ash)}
 
-  .laws{list-style:none; margin:0; padding:0; display:grid; gap:1.6rem}
-  @media(min-width:820px){ .laws{grid-template-columns:repeat(3,1fr); gap:2.4rem} }
-  .laws li{padding-left:1.1rem; border-left:2px solid var(--celadon)}
-  .laws b{font-weight:600; display:block; margin-bottom:.25rem}
-  .laws span{color:var(--ink-soft); font-size:.95em}
+  /* the valleys */
+  .land{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;margin:48px 0 0;padding:0;list-style:none}
+  .land li{padding:20px 0;border-top:1px solid var(--edge)}
+  .land p{color:var(--ash);font-size:16px;margin-top:4px}
 
-  .close{text-align:center}
-  .close p{max-width:32rem; margin-left:auto; margin-right:auto; color:var(--ink-soft)}
-  .price{display:inline-flex; align-items:baseline; gap:.6rem; padding:.85rem 1.6rem;
-    border:1px solid var(--hair); border-radius:999px; background:var(--leaf);
-    font-family:var(--sans); font-weight:600; letter-spacing:.06em; font-size:.9rem}
-  .price b{font-family:var(--serif); font-weight:400; font-size:1.5rem; letter-spacing:0}
+  /* vision */
+  .room .wrap{margin-bottom:44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+  .room .pair{display:grid;grid-template-columns:3fr 2fr;gap:14px;padding-inline:14px}
+  .room figure{margin:0}
+  .room img{width:100%;height:clamp(240px,38vw,640px);object-fit:cover;border-radius:14px}
+  figcaption{margin-top:12px;color:var(--ash);font-size:16px}
 
-  footer{border-top:1px solid var(--hair); padding:2.5rem 0 3.5rem; background:var(--panel)}
-  .foot{display:flex; flex-wrap:wrap; gap:.75rem 2rem; justify-content:space-between;
-    font-size:.84em; color:var(--ink-soft)}
-  .foot a{text-decoration:none; border-bottom:1px solid var(--hair)}
-  .foot a:hover,.foot a:focus-visible{color:var(--gold); border-bottom-color:var(--gold)}
+  /* buy one, get all */
+  .buy{background:var(--earth);padding-block:clamp(64px,9vw,128px)}
+  .price{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 72px;align-items:end}
+  .sum{font-family:var(--text);font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+  .sum b{display:block;font:400 clamp(72px,10vw,148px)/.9 var(--display);color:var(--ochre);margin-bottom:18px;font-variant-numeric:lining-nums}
+  .four{display:grid;grid-template-columns:51fr 24fr 15fr 38fr;gap:clamp(14px,2.2vw,36px);align-items:end;margin:72px 0 0;padding:0;list-style:none}
+  .four img{width:100%;border:1px solid #4a3e33;background:#000}
+  .four .mac img{border-width:7px;border-color:#0a0807;border-radius:12px;box-shadow:0 0 0 1px #4a3e33}
+  .four .pad img{border-width:7px;border-color:#0a0807;border-radius:16px;box-shadow:0 0 0 1px #4a3e33}
+  .four .phone img{border-width:5px;border-color:#0a0807;border-radius:22px;box-shadow:0 0 0 1px #4a3e33}
+  .four .vision img{border-radius:24px}
+  .four p{margin-top:14px;font-size:16px;font-weight:500}
+  .fine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:56px;color:var(--ash);font-size:16px}
 
-  @media (prefers-reduced-motion:no-preference){
-    .reveal{opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease}
-    .reveal.in{opacity:1; transform:none}
+  /* the door */
+  .door{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 72px;align-items:end}
+  .door form{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  label{display:block;font-size:16px}
+  input,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:10px;border:1px solid #57493c;background:#0A0806;color:var(--bone);font:400 17px/1.4 var(--ui)}
+  .door input{flex:1 1 220px;width:auto}
+  .door [role=status]{min-height:1.6em;margin-top:12px;color:var(--ochre);font-size:16px}
+
+  footer{margin-top:var(--gap);border-top:1px solid var(--edge);padding-block:36px 52px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline}
+  footer p{flex:1 1 100%;margin-bottom:16px;color:var(--ash);font-size:16px;max-width:44em}
+  footer a,footer button{font:400 16px/1.6 var(--ui);color:var(--bone);padding:8px 0}
+  .aslink{background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+
+  dialog{width:min(560px,calc(100vw - 32px));border:1px solid var(--edge);border-radius:16px;background:var(--earth);color:var(--bone);padding:28px}
+  dialog::backdrop{background:rgba(5,4,3,.78)}
+  dialog form>*+*{margin-top:14px}
+  dialog label+input,dialog label+textarea{margin-top:6px}
+  dialog .row{display:flex;justify-content:flex-end;gap:12px}
+  dialog .hedge{position:absolute;left:-9999px}
+  dialog .say{min-height:1.5em;font-size:16px} .bad{color:#F2907B} .good{color:var(--ochre)}
+  .tiny{font-size:15px;color:var(--ash)}
+
+  @media (max-width:960px){
+    .dayhead,.coal .wrap,.views,.book,.hands,.room .wrap,.price,.door{grid-template-columns:minmax(0,1fr)}
+    .tasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .views .frame{order:-1}
+    .fine{grid-template-columns:minmax(0,1fr)}
+    .coal .wrap{margin-top:-90px}
+    .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+    .four .pad,.four .phone{width:min(100%,220px)}
+    .four .phone{width:min(74%,150px)}
   }
-
-  /* ── THE LETTER ─────────────────────────────────────────────────────────────
-     A dialog, not a mailto: the address stays on the server and the reader never
-     leaves the page. Styled from the same tokens as everything else, so it reads
-     as part of the site in either theme. */
-  .linkish{font:inherit; color:inherit; background:none; border:0; padding:0;
-    text-decoration:underline; text-underline-offset:3px; cursor:pointer}
-  dialog#letter{border:1px solid var(--hair); border-radius:16px; background:var(--leaf);
-    color:var(--ink); padding:0; width:min(34rem,92vw); box-shadow:0 24px 70px rgba(0,0,0,.28)}
-  dialog#letter::backdrop{background:rgba(0,0,0,.45)}
-  dialog#letter form{padding:clamp(1.4rem,3vw,2rem); display:block}
-  dialog#letter h3{font-size:1.6rem; margin:0 0 .5rem}
-  dialog#letter label{display:block; font-family:var(--sans); font-weight:600;
-    font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);
-    margin:1.05rem 0 .35rem}
-  dialog#letter input, dialog#letter textarea{width:100%; font:inherit; font-size:.95em;
-    color:var(--ink); background:var(--paper); border:1px solid var(--hair);
-    border-radius:9px; padding:.6rem .7rem}
-  dialog#letter textarea{resize:vertical; min-height:7rem}
-  dialog#letter input:focus-visible, dialog#letter textarea:focus-visible{
-    outline:2px solid var(--celadon); outline-offset:1px}
-  dialog#letter .row{display:flex; gap:.7rem; justify-content:flex-end; margin-top:1.2rem}
-  dialog#letter button[type=submit], dialog#letter .ghost{font-family:var(--sans);
-    font-weight:700; font-size:.82rem; letter-spacing:.04em; border-radius:999px;
-    padding:.62rem 1.3rem; cursor:pointer; border:1px solid var(--hair)}
-  dialog#letter button[type=submit]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
-  dialog#letter button[type=submit][disabled]{opacity:.6; cursor:default}
-  dialog#letter .ghost{background:transparent; color:var(--ink-soft)}
-  dialog#letter .small{font-size:.9em; margin:.2rem 0 0}
-  dialog#letter .tiny{font-size:.76em; margin:1rem 0 0; line-height:1.5}
-  dialog#letter .say{margin:.9rem 0 0; font-size:.9em; min-height:1.2em}
-  dialog#letter .say.bad{color:#AE3220} dialog#letter .say.good{color:var(--celadon)}
-  @media (prefers-color-scheme: dark){ dialog#letter .say.bad{color:#E0705A} }
-  /* the honeypot: present for a robot, absent for a person and for a screen reader */
-  .hedge{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
-
-  /* THE ARC OF THE SERIES. Three books, and the first one is marked as the one that
-     exists — the other two must never be mistaken for something you can buy today. */
-  .arc{list-style:none; margin:2.6rem 0 0; padding:0; display:grid; gap:1.6rem}
-  @media(min-width:820px){ .arc{grid-template-columns:repeat(3,1fr); gap:2rem} }
-  .arc li{border:1px solid var(--hair); border-radius:14px; padding:1.4rem 1.5rem 1.6rem;
-    background:var(--leaf)}
-  .arc li.now{border-color:var(--gold); background:var(--panel)}
-  .arc h3{font-size:1.7rem; margin:.1rem 0 .6rem}
-  .arc p{font-size:.95em; margin:0}
-  .arc .mark{font-family:var(--sans); font-weight:700; font-size:.68rem; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--ink-soft); margin:0}
-  .arc li.now .mark{color:var(--gold)}
-
-  .cta{display:inline-block; font-family:var(--sans); font-weight:700; font-size:.86rem;
-    letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--paper);
-    background:var(--ink); border-radius:999px; padding:.85rem 1.7rem}
-  .cta:hover{opacity:.9}
-  .tiny-note{font-size:.8em; margin-top:.6rem}
-
-  .plain{list-style:none; margin:1.6rem auto 0; padding:0; max-width:34rem; text-align:left; display:grid; gap:.5rem; font-size:.95em}
-  .plain li{padding-left:1.1rem; position:relative} .plain li::before{content:"·"; position:absolute; left:.2rem; color:var(--gold)}
-
-  .beta-door{display:flex; gap:.6rem; flex-wrap:wrap; align-items:stretch; justify-content:inherit}
-  .beta-door input{font:inherit; font-size:1rem; padding:.7rem .9rem; min-width:14rem; border:1px solid var(--hair, #CFC8B4); border-radius:999px; background:transparent; color:inherit}
-  .beta-door input:focus{outline:2px solid currentColor; outline-offset:2px}
+  @media (max-width:640px){
+    .top nav a:not(:last-child){display:none}
+    .hero{min-height:0}
+    .hero picture{inset:0 0 auto;left:0;height:108vw}
+    .hero picture img{object-position:50% 0}
+    .hero::before{background:linear-gradient(180deg,rgba(14,11,9,.6) 0,transparent 16vw,transparent 62vw,var(--night) 106vw)}
+    .hero::after{left:0;width:100%;top:40vw;bottom:auto}
+    .hero .say{margin-top:72vw;padding-block:0 8px}
+    .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .task{min-height:92px}
+    .stage>img{height:360px}
+    .after .btn{width:100%}
+    .land{grid-template-columns:minmax(0,1fr)}
+    .room .pair{grid-template-columns:minmax(0,1fr);gap:28px;padding-inline:0}
+    .room img{aspect-ratio:4/3}
+    .room img{border-radius:0;height:auto}
+    .room figcaption{padding-inline:var(--gut)}
+    .coal video{min-height:0;height:110vw}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="hero-img" src="/hero-forest.jpg?v=2" width="1206" height="1849"
-       alt="The boreal taiga in autumn: birch and larch turned gold and red among the firs">
-  <div class="hero-veil"></div>
-  <div class="hero-copy">
-    <div class="wrap">
-      <h1 class="title">The Long Balance</h1>
-      <p class="tag">Take what the valley gives. Give it back, or your grandchildren inherit a ruin.</p>
-    </div>
-    <div class="hero-foot">
-      <div class="wrap"><p class="platforms">iPhone &nbsp;·&nbsp; iPad &nbsp;·&nbsp; Mac &nbsp;·&nbsp; Apple Vision Pro</p></div>
+  <picture>
+    <source media="(max-width:640px)" srcset="/s/fire-night-tall.jpg">
+    <img src="/s/fire-night.jpg" width="1920" height="1200" fetchpriority="high" alt="A woman sits cross-legged in the rain at night, holding her muddy hands out to a fire.">
+  </picture>
+  <div class="top wrap">
+    <a class="mark" href="/">The Long Balance</a>
+    <nav aria-label="Page">
+      <a href="#day">The first day</a>
+      <a href="#valley">The valley</a>
+      <a href="#buy">Price</a>
+      <a href="#beta">Beta</a>
+    </nav>
+  </div>
+  <div class="say wrap">
+    <h1>Nature owes you nothing.</h1>
+    <p class="lede">You wake in the mud on a riverbank. You have no clothes, no tools and one wet book. It’s getting colder, and you have until dark to make a fire.</p>
+    <div class="go">
+      <a class="btn" href="#beta">Join the beta</a>
+      <p class="terms"><strong>The Long Balance: Survive</strong> is coming to iPhone, iPad, Mac and Apple Vision Pro. Buy it once, play it on all four.</p>
     </div>
   </div>
 </header>
 
-<section>
-  <div class="wrap narrow">
-    <p class="drop lede">You arrive in a valley with nothing, and no one is coming. Each morning gives
-      you a fixed number of hours, and the only question the game ever asks is what those hours buy.</p>
-    <p class="soft">Fire warms. Rain soaks. Hunger builds, and a wound left alone turns bad. Nothing is
-      abstracted into a health bar: the cold is a real thermal budget, the larder is real food that
-      really rots, and the ground remembers what you took out of it.</p>
-    <p class="soft">There is no score. Live long enough, and the place earns a name.</p>
+<main>
+
+<section id="day" class="wrap">
+  <div class="dayhead">
+    <h2>Twelve and a half hours of light.</h2>
+    <p class="lede">You plan the day on the map, then watch your keeper live it. There is never room for all of it. Spend this one and see what night brings.</p>
+  </div>
+  <div class="stage" id="stage">
+    <img src="/s/valley-autumn.jpg" width="1600" height="760" loading="lazy" alt="The valley in autumn from above: dark spruce, orange birch, a river, and one small clearing.">
+    <div class="dusk"></div><div class="dark"></div><div class="hearth"></div>
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path id="arc" d="M50 290 Q500 -190 950 290" fill="none" stroke="#EEE7DA" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 7" vector-effect="non-scaling-stroke"/>
+      <path id="spent" d="" fill="none" stroke="#DDA64A" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div id="sun" aria-hidden="true"></div>
+    <div class="ends" aria-hidden="true"><span>dawn</span><span>dusk</span></div>
+    <p class="left" id="told" role="status" aria-live="polite">12.5 hours left. Choose what to do with them.</p>
+  </div>
+  <div class="tasks" id="tasks" role="group" aria-label="Work for the first day"></div>
+  <div class="after">
+    <button class="btn" id="pass" type="button">Let the day pass</button>
+    <button class="btn quiet" id="again" type="button" hidden>Try another day</button>
+    <p class="dim">These are the game’s own hours for a first day. The game also charges you for every step of the walk, and a coal never owes you a flame.</p>
   </div>
 </section>
 
-<section class="alt">
+<section class="coal" aria-labelledby="coal-h">
+  <video id="coal" src="/s/first-coal.mp4" poster="/s/first-coal.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A wooden spindle turns in a hearth board until a coal glows, then the coal is tipped into a nest of dry grass and catches."></video>
+  <button class="btn quiet hold" id="hold" type="button">Pause</button>
   <div class="wrap">
-    <p class="eyebrow">Twenty-seven seconds</p>
-    <h2>One keeper. One valley. One year.</h2>
-    <video class="reveal" controls playsinline preload="metadata" poster="/promo-poster.jpg"
-           width="1920" height="1080" style="width:100%; height:auto; display:block; margin-top:1.2rem; background:#1c1a16">
-      <source src="/promo.mp4" type="video/mp4">
-    </video>
+    <h2 id="coal-h">Your first victory is a coal.</h2>
+    <p class="lede">The spindle slips. The ember falls. Your hands are tired and the rain keeps coming. Find the rhythm and coax a flame from the tinder. Let the last coal go cold and you earn that fire all over again.</p>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Apple Vision Pro</p>
-    <h2>Step into the valley</h2>
-    <p style="max-width:38rem">On the headset the camp does not sit in a window. Say the word and it
-      is in your room at waist height — a desert holding on a hard-baked pan, or a taiga camp with
-      the birches turning — and you lean over the fire, look down the river, and walk round the
-      house. The tabletop diorama is still there when you want it small.</p>
-    <div class="split" style="margin-top:1.4rem">
-      <img class="reveal" src="/vision-room-scrub.jpg?v=2" width="1560" height="780" loading="lazy"
-           alt="A desert valley on the table of a living room, on Apple Vision Pro">
-      <img class="reveal" src="/vision-room-taiga.jpg?v=2" width="1560" height="780" loading="lazy"
-           alt="A taiga valley in autumn on the table of a living room, on Apple Vision Pro">
+<section id="valley" class="wrap views">
+  <div>
+    <h2>One valley, seen from wherever the trouble is.</h2>
+    <div class="pick" role="tablist" aria-label="Views of the valley" aria-orientation="vertical">
+      <button role="tab" id="t-valley" aria-controls="frame" aria-selected="true" data-v="0"><b>Valley</b><span>Find the dry wood, the river and the shortest way home. Every tree you cut stays cut, and the walk gets longer.</span></button>
+      <button role="tab" id="t-yard" aria-controls="frame" aria-selected="false" tabindex="-1" data-v="1"><b>Yard</b><span>Stand over your camp while the keeper works. Where you put the fire, the racks and the woodpile matters.</span></button>
+      <button role="tab" id="t-section" aria-controls="frame" aria-selected="false" tabindex="-1" data-v="2"><b>Section</b><span>Cut through the ground under your camp and see why the cellar stays cool and why the well water turned.</span></button>
+      <button role="tab" id="t-winter" aria-controls="frame" aria-selected="false" tabindex="-1" data-v="3"><b>Winter</b><span>The same ground under snow. Whatever you stored by now is what you have.</span></button>
     </div>
-    <p class="soft" style="margin-top:.8rem">The same life, the same save, on every device you own.</p>
+  </div>
+  <div class="frame" id="frame" role="tabpanel" aria-labelledby="t-valley">
+    <img class="on" src="/s/valley-autumn.jpg" alt="Autumn woods and the river from above." loading="lazy">
+    <img src="/s/yard.jpg" style="object-position:100% 50%" alt="A thatched hut, a stone-ringed fire and the keeper in hide clothing, seen from above." loading="lazy" aria-hidden="true">
+    <img src="/s/section.jpg" style="object-position:100% 0" alt="A cut through the ground beneath the camp, beside the game’s notes on shelter, wind, wood and water." loading="lazy" aria-hidden="true">
+    <img src="/s/village-snow.jpg" alt="A settlement in snow inside a timber palisade: huts, kilns, drying racks, a well and a wattle pen." loading="lazy" aria-hidden="true">
   </div>
 </section>
 
-<section>
+<section class="hands" aria-labelledby="hands-h">
+  <img src="/s/winter-wall.jpg" alt="A walled settlement in deep snow, with the dark forest around it." loading="lazy">
+  <div class="words">
+    <h2 id="hands-h">Winter keeps the accounts.</h2>
+    <h3>Every meal has a future</h3>
+    <p>Take the fish while the river is full. Cut the trees closest to camp. It works. Then the traps come up light and the walk for firewood gets longer.</p>
+    <h3>More hands, more mouths</h3>
+    <p>A stranger arrives at the edge of camp. Another pair of hands could get the roof up before the weather turns. Count the food, then decide who sleeps inside.</p>
+    <h3>Nothing is forgotten</h3>
+    <p>You can do everything right today and still die from a decision you made last autumn.</p>
+  </div>
+</section>
+
+<section class="wrap book" aria-labelledby="book-h">
+  <img class="cover" src="/s/book.jpg" width="1100" height="1467" loading="lazy" alt="A thick leather-bound book lying on the riverbank, its cover tooled with tools, maize, pots and fire around the title The Long Balance, Survive.">
+  <div>
+    <h2 id="book-h">The book fills as you learn.</h2>
+    <p class="lede" style="margin-top:26px">Every craft you find is drawn in it step by step: cord, a snare, a bow, a kiln, a house. There are 281 things to make, from the first coal to a working settlement. The book can tell you how something works. It can’t give you back an hour.</p>
+    <img class="tree" src="/s/tree.jpg" width="1470" height="820" loading="lazy" alt="The game’s craft tree: hundreds of coloured threads running out from a single flame.">
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="land-h">
+  <div class="dayhead" style="margin-bottom:0">
+    <h2 id="land-h">Nine valleys. Each one kills differently.</h2>
+    <p class="lede">Choose your keeper from thirteen peoples, then choose the ground. The weather, the plants, the animals and the price of salt all come with it.</p>
+  </div>
+  <ul class="land">
+    <li><h3>Temperate river</h3><p>A river you can drink from and drown in. Wolves, and a bear.</p></li>
+    <li><h3>Boreal taiga</h3><p>A winter that owns half the year, and a wolverine that works all through it.</p></li>
+    <li><h3>Chihuahuan scrub</h3><p>Forty-degree summers, and a river that runs in a wash and dries.</p></li>
+    <li><h3>High Andean valley</h3><p>Thin air, cold nights all year and a dry season that bites.</p></li>
+    <li><h3>Savanna’s edge</h3><p>Hot always. The year is water, not cold. Lions.</p></li>
+    <li><h3>Rice-river valley</h3><p>A monsoon summer, a raw damp winter, and a tiger.</p></li>
+    <li><h3>Rain coast</h3><p>Thick with salmon in the run. Winter is one long rain.</p></li>
+    <li><h3>Apennine hills</h3><p>A stream that shrinks in August, and a frost or two to catch you out.</p></li>
+    <li><h3>Baltic shore</h3><p>Long dark winters that are wet as often as cold.</p></li>
+  </ul>
+</section>
+
+<section class="room" aria-labelledby="room-h">
   <div class="wrap">
-    <p class="eyebrow">What the game is actually about</p>
-    <h2>The balance is the whole game</h2>
-    <div class="narrow">
-      <p>Every other survival game asks how fast you can strip a place. This one asks what is left
-        when you are finished — because the valley answers back, on a delay long enough that you
-        will have forgotten what you did.</p>
-      <p class="soft">Clear the slope of trees and you have a winter of firewood and a field. You have
-        also taken away the sponge that held the rain. The next storm runs straight off the bare
-        ground, strips the soil you meant to farm, and drops it as silt in the river. The silt fills
-        the pool behind your dam and chokes the weir the fish run through. None of it is a scripted
-        punishment. It is four systems doing what they honestly do, in the order they do it.</p>
+    <h2 id="room-h">Put the camp on your table. Then stand in it.</h2>
+    <p class="lede">On Apple Vision Pro your settlement sits in the room at the size you set. Step inside and the palisade goes up around you.</p>
+  </div>
+  <div class="pair">
+    <figure><img src="/s/vision-table.jpg" width="1700" height="720" loading="lazy" style="-webkit-mask-image:linear-gradient(transparent 0,#000 16%);mask-image:linear-gradient(transparent 0,#000 16%)" alt="A snow-covered settlement in miniature: huts, kilns, drying racks and a wattle pen of goats."><figcaption>The camp in miniature</figcaption></figure>
+    <figure><img src="/s/vision-camp.jpg" width="1800" height="1013" loading="lazy" alt="Standing on the ground inside the camp, with huts, a drying rack and the palisade all around."><figcaption>The same camp from inside the wall</figcaption></figure>
+  </div>
+</section>
+
+<section class="buy" id="buy" aria-labelledby="buy-h">
+  <div class="wrap">
+    <div class="price">
+      <div class="stack">
+        <h2 id="buy-h">Buy one, get all four.</h2>
+        <p class="lede">One purchase opens the whole game on your iPhone, iPad, Mac and Apple Vision Pro.</p>
+      </div>
+      <p class="sum"><b>$0.99</b>Once. Your first 45 days in the valley are free, counted in game days. Pay only if you want day 46.</p>
     </div>
-    <ul class="chain">
-      <li class="reveal"><b>You cut</b><span>A slope of timber, felled for the woodpile and a clear field.</span></li>
-      <li class="reveal"><b>The rain runs</b><span>Nothing holds it now. It carries the topsoil downhill.</span></li>
-      <li class="reveal"><b>The river silts</b><span>Your soil settles behind the dam and in the weir.</span></li>
-      <li class="reveal"><b>The fish stop</b><span>And the field you cleared it for is thinner every year.</span></li>
+    <ul class="four">
+      <li class="mac"><img src="/s/on-mac.jpg" width="1440" height="900" loading="lazy" alt="The game on Mac: the night report of day one over the forest."><p>Mac</p></li>
+      <li class="pad"><img src="/s/on-ipad.jpg" width="1100" height="1467" loading="lazy" alt="The game on iPad: the day’s work listed beside a settlement in snow."><p>iPad</p></li>
+      <li class="phone"><img src="/s/on-iphone.jpg" width="720" height="1564" loading="lazy" alt="The game on iPhone: a settlement in snow and a warning about the cold."><p>iPhone</p></li>
+      <li class="vision"><img src="/s/vision-camp.jpg" width="1800" height="1013" loading="lazy" alt="The game on Apple Vision Pro: standing inside the camp."><p>Apple Vision Pro</p></li>
     </ul>
-    <blockquote>Build so the valley is richer for your being in it, not poorer. Every decision is
-      weighed against the seventh generation — the people who will live here long after you are a
-      name in the chronicle.</blockquote>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Nine valleys, and none of them forgives the same mistake</p>
-    <h2>Every ground has its own argument</h2>
-    <div class="narrow"><p class="soft">A boreal taiga, a Chihuahuan scrub, a rice-river valley, a
-      high Andean shelf, the Sahel's edge, a Pacific rain coast, an Apennine hillside, a Baltic
-      shore. Each carries its own weather, its own plants and its own beasts — and its own way of
-      killing you. What you learn in one is half-wrong in the next.</p></div>
-    <div class="grid" style="margin-top:2.6rem">
-      <figure class="reveal">
-        <img src="/biome-taiga.jpg" width="1070" height="1500" loading="lazy"
-             alt="The boreal taiga in autumn: birch and larch turned gold and red among the firs">
-        <figcaption><h3>The boreal taiga, in autumn</h3><p>The gold is a warning. The long dark and
-          the deep cold are six weeks out, firewood stops being a chore and becomes the whole year's
-          arithmetic — and the wolverine takes whatever you hang.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/biome-winter.jpg" width="1070" height="1500" loading="lazy"
-             alt="The same taiga valley under deep snow, the whole forest white">
-        <figcaption><h3>The same valley, in winter</h3><p>Bitter, and snowing. Nothing grows, nothing
-          forages, and every day is spent against what the autumn put by. This is the same ground as
-          the picture beside it, ninety days on.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/biome-scrub.jpg" width="1070" height="1500" loading="lazy"
-             alt="The Chihuahuan scrub: pale desert plain, an arroyo cutting through it">
-        <figcaption><h3>The Chihuahuan scrub</h3><p>Heat, an arroyo that is dry until it is lethal,
-          and salt on the playa. Water is not a resource here. It is a daily problem with a deadline.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/biome-river.jpg" width="1070" height="1500" loading="lazy"
-             alt="An East Asian river valley: dense green forest on a monsoon floodplain">
-        <figcaption><h3>The Yangtze basin</h3><p>Monsoon, rice and a tiger. The wet comes on a
-          schedule you can learn and cannot argue with, and the forest grows back faster than you
-          can cut it — which is the only place in this game where that is true.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/biome-savanna.jpg" width="760" height="1289" loading="lazy"
-             alt="The West African savanna: dry gold grass and scattered trees">
-        <figcaption><h3>The West African savanna</h3><p>A wet season and a dry one, sorghum, and a
-          lion. Water is not a resource here, it is a season you have to survive.</p></figcaption>
-      </figure>
+    <div class="fine">
+      <p>No subscription, no advertising and no account. Your lives are yours.</p>
+      <p>Each life is saved on the device you started it on. <a href="/support">Player support</a> explains when you can move one.</p>
+      <p>iPhone, iPad and Apple Vision Pro need version 26 of their system. Mac needs macOS 14 or later.</p>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <p class="eyebrow">Five ways of looking at one valley</p>
-    <div class="grid">
-      <figure class="reveal">
-        <img src="/day.jpg" width="900" height="1527" loading="lazy"
-             alt="The Day: the arc of daylight and what the land is telling you">
-        <figcaption><h3>The Day</h3><p>Twelve hours of light, drawn as an arc. Spend them down the
-          list in the order you set, and live with it.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/hearth.jpg" width="900" height="1527" loading="lazy"
-             alt="Standing at the hearth at a keeper's eye height">
-        <figcaption><h3>The Valley</h3><p>Everything you have built, standing where you put it. Fly
-          up for the whole holding, or stand at your own fire and look around.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/plan.jpg" width="900" height="1525" loading="lazy"
-             alt="The Plan: a survey sheet with contours and readable layers">
-        <figcaption><h3>The Plan</h3><p>The same ground as a drawing. Contours, seep, sparks and
-          wind — read the land before you spend a season on it.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/people.jpg?v=3" width="900" height="1525" loading="lazy"
-             alt="The People: each settler with their own readings and their own roof">
-        <figcaption><h3>The People</h3><p>Five ledgers and no health bar. Everyone has an age, a
-          leaning, someone they walked in with, and somewhere to sleep.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/chronicle.jpg" width="1206" height="1836" loading="lazy"
-             alt="The Chronicle: a day's events written out as they happened">
-        <figcaption><h3>The Chronicle</h3><p>A life, written as it was lived. Not a save file — a
-          record, in the order the days actually fell.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/sky.jpg" width="900" height="1525" loading="lazy"
-             alt="The sky plate: an astrolabe cut for this valley's own latitude">
-        <figcaption><h3>The Sky</h3><p>An astrolabe cut for <em>this</em> valley's latitude. It shows
-          only what your camp has earned — a bare limb at first.</p></figcaption>
-      </figure>
-    </div>
+<section class="wrap door" id="beta" aria-labelledby="beta-h">
+  <div class="stack">
+    <h2 id="beta-h">Come in from the cold early.</h2>
+    <p class="lede">Survive is in beta with a small group while it is being finished. If you were given the word, type it here and TestFlight will open.</p>
+  </div>
+  <div>
+    <form id="betaDoor">
+      <label for="betaWord" style="flex:1 1 100%">The word</label>
+      <input id="betaWord" name="word" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button class="btn" type="submit" data-event="beta_click">Open the beta</button>
+    </form>
+    <p id="betaSay" role="status" aria-live="polite"></p>
+    <p class="dim">No word yet? <button class="aslink" type="button" data-letter style="font:inherit;color:var(--bone);padding:6px 0">Write and ask for one</button>.</p>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <p class="eyebrow">From open sky to a measured house</p>
-    <h2>You start with nothing at all</h2>
-    <div class="narrow"><p class="soft">Not a starter hut. Open ground, and a night coming. Pile
-      branches into a debris hut and the ladder begins: mud into the weave, reed over it, stones at
-      the foot. Every rung you raise is redrawn as a measured sheet — plan, section, elevation — so
-      you can see exactly what you have built and what it is keeping out.</p></div>
-    <div class="pair" style="margin-top:2.4rem">
-      <figure class="reveal">
-        <img src="/dwelling-early.jpg" width="900" height="1527" loading="lazy"
-             alt="The dwelling sheet on day one: no shelter yet, open ground, nothing raised">
-        <figcaption><p class="soft"><b>Day one.</b> Open sky, nothing raised.</p></figcaption>
-      </figure>
-      <figure class="reveal">
-        <img src="/dwelling.jpg" width="900" height="1525" loading="lazy"
-             alt="The dwelling sheet later: plan, section and elevation of a built house">
-        <figcaption><p class="soft"><b>Later.</b> Plan, section and elevation, drawn to scale.</p></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split flip">
-    <img class="reveal" src="/ages.jpg" width="1500" height="1281" loading="lazy"
-         alt="The ages: a tech tree of crafts by age, from hand and stone onward">
-    <div>
-      <p class="eyebrow">The ages</p>
-      <h2>Two hundred and twenty-one things to make, and the reasons between them</h2>
-      <p>Every craft in the game is a real one, in the order history actually found it. You cannot
-        fire brick without a kiln, cannot melt copper without forced air, cannot force air without
-        something to force it with.</p>
-      <p>A hundred and nine of them are STRUCTURES — things that stand on the ground and stay
-        there. A fire pit, a drying rack, a smoke house, a well, a kiln, a byre, a wall, a gate,
-        a forge. They are sited on the plan, they take damage, they are repaired and upgraded,
-        and every one of them changes the arithmetic of a night.</p>
-      <p>Nothing unlocks on a timer. Things become possible because you made the thing before them.</p>
-    </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <p class="eyebrow">Three rules the whole game obeys</p>
-    <ol class="laws">
-      <li class="reveal"><b>Everything you see is true.</b><span>What a person wears says what you have
-        made. Black earth on the plan is black earth in the world. Nothing is decoration.</span></li>
-      <li class="reveal"><b>The valley is cast once, and then it is real.</b><span>Plenty happens that
-        you cannot predict — a heat dome settles for a fortnight, the salmon run comes early or late,
-        a mast year buries the ground in acorns. But none of it is a coin flipped behind your back:
-        every one of those was decided by the valley's own seed before you arrived, and the same
-        valley lived the same way replays exactly. Nothing rerolls because you reloaded.</span></li>
-      <li class="reveal"><b>Nothing is free.</b><span>Every hour spent is an hour not spent elsewhere,
-        and every yield taken is taken from something that has to recover.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="narrow">
-      <p class="eyebrow">The first of three</p>
-      <h2>Survive, then Thrive, then Refine</h2>
-      <p>One valley is a long story, and it does not all belong in one game. <b>Survive</b> is the
-        whole of it that a household can do alone: fire, food, a roof, the first winters, and the
-        slow argument with the ground that decides whether your grandchildren inherit a place or a
-        ruin. It is finished, and it is what you can buy.</p>
-      <p class="soft">The two that follow are planned, not promised — and each is a game, not an
-        expansion pack.</p>
-    </div>
-    <ol class="arc">
-      <li class="reveal now">
-        <p class="mark">Book One</p>
-        <h3>Survive</h3>
-        <p>Stone, clay and the homestead. One keeper, then a family, and everything a pair of hands
-          can make from what a valley actually contains. Out now.</p>
-      </li>
-      <li class="reveal">
-        <p class="mark">Book II</p>
-        <h3>Thrive</h3>
-        <p>The hamlet and the village. Neighbours who did not choose you, roofs that are not yours,
-          a road that brings strangers, and the things a settlement can make that no household can —
-          because they need more hands than one house has.</p>
-      </li>
-      <li class="reveal">
-        <p class="mark">Book III</p>
-        <h3>Refine</h3>
-        <p>Metal at scale, and the crafts that need a whole society standing behind them: people who
-          do one thing all year, and a valley asked to carry far more than it ever has.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="close">
-  <div class="wrap">
-    <h2>Ninety days, free.</h2>
-    <p>Play a whole season before you decide. If the valley keeps you, one purchase opens it for
-      good — every winter, every life, on all your devices.</p>
-    <p class="price">Own the Valley <b>$9.99</b></p>
-    <p class="soft" style="margin-top:1.4rem; font-size:.9em; font-style:italic">One purchase. No
-      subscription, no advertising, nothing to buy twice.</p>
-    <p style="margin-top:2.2rem">
-      <form id="betaDoor" class="beta-door" autocomplete="off">
-        <input id="betaWord" name="word" placeholder="the word you were given" aria-label="The word you were given" required>
-        <button class="cta" type="submit" data-event="beta_click">Join the beta on TestFlight</button>
-      </form>
-      <span id="betaSay" class="soft tiny-note" aria-live="polite"></span>
-    </p>
-    <p class="soft tiny-note">The beta is by invitation, fifty seats at a time. iPhone, iPad and Apple Vision Pro. Free while it is in beta.</p>
-    <ul class="plain">
-      <li><b>Works offline.</b> On a plane, in a tent, in a valley with no signal. The whole game is on the device.</li>
-      <li><b>No ads. No tracking.</b> No analytics in the game, no advertising, no attribution kit.</li>
-      <li><b>Nothing about you leaves.</b> No account, no server of ours. Your saves are yours, and they stay with you.</li>
-    </ul>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap foot">
-    <span>The Long Balance — coming to iPhone, iPad, Mac and Apple Vision Pro.</span>
-    <span><button type="button" id="contact" class="linkish">Write to us</button>
-      <span aria-hidden="true" class="soft"> · </span>
-      <a href="/privacy">Data &amp; privacy</a></span>
+  <div class="wrap">
+    <p>Survive is a game. Its survival systems simplify the real world. They are not instructions for a wilderness emergency. Every picture on this page comes from the game.</p>
+    <button class="aslink" type="button" id="contact" data-letter>Write to us</button>
+    <a href="/support">Support</a>
+    <a href="/survive-privacy">Privacy</a>
+    <a href="/privacy">Privacy for the first game and this site</a>
   </div>
 </footer>
 
-<!-- WEB ANALYTICS. Vercel's, not Google's: no cookies, no cross-site identifier, no consent
-     banner to click through — a hashed, daily-rotating visitor key and nothing else. The
-     privacy page describes exactly this. The events below count the three things the
-     owner asked to see: who joins the beta, who writes, and who reads the price. -->
+<dialog id="letter" aria-labelledby="letter-h">
+  <form method="dialog" novalidate>
+    <h3 id="letter-h">Write to us</h3>
+    <p class="dim">A question, a bug, a valley that went wrong, or a request for the beta word. A person reads it.</p>
+    <div><label for="l-name">Your name (optional)</label><input id="l-name" name="name" type="text" autocomplete="name" maxlength="120"></div>
+    <div><label for="l-mail">Your email (we need it to answer you)</label><input id="l-mail" name="email" type="email" autocomplete="email" maxlength="200"></div>
+    <div><label for="note">Your note</label><textarea id="note" name="note" rows="5" maxlength="4000" required></textarea></div>
+    <div class="hedge" aria-hidden="true"><label for="l-hedge">Leave this empty</label><input id="l-hedge" name="hedgerow" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="say" role="status" aria-live="polite"></p>
+    <div class="row">
+      <button type="button" class="btn quiet" data-close>Cancel</button>
+      <button type="submit" class="btn send">Send</button>
+    </div>
+    <p class="tiny">What you send is used to answer you and kept as a record of what players ask for. Nothing else. See <a href="/privacy">data and privacy</a>.</p>
+  </form>
+</dialog>
+
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
+  // THE SITE'S OWN COUNTS: the desk (dash.html) draws these by name. Keep the names.
   (function () {
-    // the same four counts go to the site's own tally as well, so the desk can draw them
     var tally = function (name) { try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({ e: name })], { type: 'application/json' })); } catch (e) {} };
     var send = function (name, data) { try { window.va('event', { name: name, data: data || {} }); } catch (e) {} tally(name); };
     tally('visit');
     document.querySelectorAll('[data-event]').forEach(function (el) {
       el.addEventListener('click', function () { send(el.getAttribute('data-event'), { href: el.getAttribute('href') || '' }); });
     });
-    var contact = document.getElementById('contact');
-    if (contact) contact.addEventListener('click', function () { send('write_open'); });
-    var letter = document.getElementById('letter');
-    if (letter) { var f = letter.querySelector('form'); if (f) f.addEventListener('submit', function () { send('write_send'); }); }
-    var price = document.querySelector('.price');
-    if (price && 'IntersectionObserver' in window) {
+    document.querySelectorAll('[data-letter]').forEach(function (b) { b.addEventListener('click', function () { send('write_open'); }); });
+    document.querySelector('#letter form').addEventListener('submit', function () { send('write_send'); });
+    if ('IntersectionObserver' in window) {
       var seen = false;
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; send('price_seen'); } }); }).observe(price);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; send('price_seen'); } }); }).observe(document.querySelector('.price'));
     }
   })();
-</script>
 
-
-
-<dialog id="letter" aria-labelledby="letter-h">
-  <form method="dialog" novalidate>
-    <p class="eyebrow">Write to us</p>
-    <h3 id="letter-h">Say what you think</h3>
-    <p class="soft small">Questions, bugs, a valley that went wrong, or a thing you want
-      the game to do. It reaches a person, not a queue.</p>
-    <label for="l-name">Your name <span class="soft">(optional)</span></label>
-    <input id="l-name" name="name" type="text" autocomplete="name" maxlength="120">
-    <label for="l-mail">Your email <span class="soft">(optional — but we cannot answer without it)</span></label>
-    <input id="l-mail" name="email" type="email" autocomplete="email" maxlength="200">
-    <label for="note">Your note</label>
-    <textarea id="note" name="note" rows="5" maxlength="4000" required></textarea>
-    <div class="hedge" aria-hidden="true">
-      <label for="l-hedge">Leave this empty</label>
-      <input id="l-hedge" name="hedgerow" type="text" tabindex="-1" autocomplete="off">
-    </div>
-    <p class="say" role="status" aria-live="polite"></p>
-    <div class="row">
-      <button type="button" class="ghost" data-close>Never mind</button>
-      <button type="submit" class="send">Send it</button>
-    </div>
-    <p class="soft tiny">What you send is used to answer you and kept as a record of what
-      readers ask for. Nothing else. See <a href="/privacy">data &amp; privacy</a>.</p>
-  </form>
-</dialog>
-
-<script>
-  // THE ADDRESS IS NOWHERE IN THIS PAGE — not in the markup, not assembled in script.
-  // A mailto did two bad things: it handed the address to every harvester that loaded the
-  // page, and on a machine with no mail client configured, clicking it did nothing at all.
-  // The letter is posted to our own endpoint, which knows the address and never says it.
+  // THE FIRST DAY. Hours from the game's own opening plans (FirstEvening.swift, openingPlan):
+  // wood 2, fire pit 2, tinder 2 or 3.5, shelter 4, forage 4, against 12.5 hours of light.
   (function () {
-    const open = document.getElementById('contact');
-    const dlg = document.getElementById('letter');
-    if (!open || !dlg || typeof dlg.showModal !== 'function') return;
-    const form = dlg.querySelector('form');
-    const say = dlg.querySelector('.say');
-    const send = dlg.querySelector('.send');
-    open.addEventListener('click', function () {
-      say.textContent = ''; say.className = 'say';
-      dlg.showModal();
-      const f = dlg.querySelector('#note'); if (f) f.focus();
+    var DAY = 12.5, work = [
+      { k: 'wood', n: 'Gather firewood', h: 2 }, { k: 'pit', n: 'Build a fire pit', h: 2 },
+      { k: 'tinder', n: 'Gather tinder', h: 2 }, { k: 'second', n: 'Tinder for a second try', h: 1.5 },
+      { k: 'shelter', n: 'Work on shelter', h: 4 }, { k: 'forage', n: 'Forage for food', h: 4 }];
+    var $ = function (i) { return document.getElementById(i); };
+    var stage = $('stage'), spent = $('spent'), sun = $('sun'), told = $('told'), box = $('tasks'), on = {}, night = false;
+    // the same curve as #arc, cut at t
+    var at = function (t) { return { x: 50 + 900 * t, y: 290 * (1 - t) * (1 - t) - 380 * t * (1 - t) + 290 * t * t }; };
+    var hrs = function (h) { return h + (h === 1 ? ' hour' : ' hours'); };
+    var total = function () { return work.reduce(function (s, w) { return s + (on[w.k] ? w.h : 0); }, 0); };
+    work.forEach(function (w) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'task'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span>' + w.n + '</span><b>' + w.h + ' h</b>'; w.b = b; box.appendChild(b);
+      b.addEventListener('click', function () {
+        if (night) reset();
+        if (!on[w.k] && total() + w.h > DAY) { told.textContent = w.n + ' would run ' + hrs(total() + w.h - DAY) + ' past dark. Something has to go.'; return; }
+        on[w.k] = !on[w.k];
+        if (w.k === 'second' && on.second && !on.tinder) { if (total() + 2 <= DAY) on.tinder = true; else { on.second = false; told.textContent = 'You need a first try before a second, and there is no light left for it.'; return; } }
+        if (w.k === 'tinder' && !on.tinder) on.second = false;
+        draw();
+        told.textContent = total() >= DAY ? 'The light is gone.' : hrs(DAY - total()) + ' left' + (total() ? '.' : '. Choose what to do with them.');
+      });
     });
-    dlg.querySelectorAll('[data-close]').forEach(function (b) {
-      b.addEventListener('click', function () { dlg.close(); });
+    function draw() {
+      var t = night ? 1 : total() / DAY, p = at(t);
+      work.forEach(function (w) { w.b.setAttribute('aria-pressed', on[w.k] ? 'true' : 'false'); });
+      sun.style.left = p.x / 10 + '%'; sun.style.top = p.y / 300 * 60 + '%'; sun.style.opacity = night ? 0 : 1;
+      spent.setAttribute('d', 'M50 290 Q' + (50 + 450 * t) + ' ' + (290 - 480 * t) + ' ' + p.x + ' ' + p.y); spent.style.opacity = night ? .25 : 1;
+      stage.querySelector('.dusk').style.opacity = night ? 0 : Math.max(0, (t - .55) / .45);
+      stage.querySelector('.dark').style.opacity = night ? .86 : .1 + Math.max(0, t - .5) * .7;
+      stage.querySelector('.hearth').style.opacity = night && fire() ? 1 : 0;
+      stage.querySelector('.ends').style.opacity = night ? 0 : 1;
+    }
+    function fire() { return on.wood && on.pit && on.tinder; }
+    function reset() { night = false; on = {}; $('again').hidden = true; $('pass').hidden = false; draw(); told.textContent = '12.5 hours left. Choose what to do with them.'; }
+    $('pass').addEventListener('click', function () {
+      night = true; draw();
+      var miss = !on.wood ? 'no firewood' : !on.pit ? 'nowhere to lay a fire' : 'no tinder';
+      var a = fire() ? (on.second ? 'You have tinder for two tries at a coal. The first one slips. The second one takes.' : 'You have tinder for one try at a coal. Tonight it takes.')
+                     : 'You have ' + miss + ', so the night is black. Your teeth knock together. In the dark you can barely feel your fingers.';
+      var b = on.shelter && on.forage ? 'You have eaten, and the rain stays off you.' : on.shelter ? 'The rain stays off you. You sleep on hunger.' : on.forage ? 'You have eaten. You sleep in the open, in the rain.' : 'You sleep in the open, on hunger.';
+      told.textContent = a + ' ' + b;
+      $('again').hidden = false; $('pass').hidden = true; $('again').focus({ preventScroll: true });
     });
+    $('again').addEventListener('click', function () { reset(); box.firstChild.focus({ preventScroll: true }); });
+    draw();
+  })();
+
+  // THE COAL plays only while it is on screen, and never by itself for anyone who asked for less motion.
+  (function () {
+    var v = document.getElementById('coal'), b = document.getElementById('hold'), held = matchMedia('(prefers-reduced-motion: reduce)').matches, near = false;
+    var sync = function () { if (near && !held) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); b.textContent = held ? 'Play' : 'Pause'; };
+    b.addEventListener('click', function () { held = !held; sync(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; sync(); }, { threshold: .2 }).observe(v);
+    else { near = true; sync(); }
+  })();
+
+  // THE VIEWS
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.pick [role=tab]')), frame = document.getElementById('frame'), pics = frame.querySelectorAll('img');
+    function show(i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; pics[j].classList.toggle('on', j === i); if (j === i) pics[j].removeAttribute('aria-hidden'); else pics[j].setAttribute('aria-hidden', 'true'); });
+      frame.setAttribute('aria-labelledby', tabs[i].id); if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+        e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+      });
+    });
+  })();
+
+  // THE ADDRESS IS NOWHERE IN THIS PAGE, in the markup or in script. The letter is posted to
+  // our own endpoint, which knows the address and never says it.
+  (function () {
+    var dlg = document.getElementById('letter'), form = dlg.querySelector('form'), say = dlg.querySelector('.say'), send = dlg.querySelector('.send');
+    document.querySelectorAll('[data-letter]').forEach(function (b) {
+      b.addEventListener('click', function () { say.textContent = ''; say.className = 'say'; dlg.showModal(); dlg.querySelector('#l-name').focus(); });
+    });
+    // the support page sends people here with /#contact
+    if (location.hash === '#contact') document.getElementById('contact').click();
+    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (!String(data.note || '').trim()) {
-        say.textContent = 'Say something first.'; say.className = 'say bad'; return;
-      }
-      send.disabled = true; send.textContent = 'Sending…';
-      say.textContent = ''; say.className = 'say';
+      var data = Object.fromEntries(new FormData(form).entries());
+      if (!String(data.note || '').trim()) { say.textContent = 'Write a note first.'; say.className = 'say bad'; dlg.querySelector('#note').focus(); return; }
+      send.disabled = true; send.textContent = 'Sending…'; say.textContent = ''; say.className = 'say';
       try {
-        const r = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const out = await r.json().catch(function () { return {}; });
-        if (r.ok && out.ok) {
-          form.reset();
-          say.textContent = 'It arrived. Thank you — you will hear back.';
-          say.className = 'say good';
-          setTimeout(function () { dlg.close(); }, 2200);
-        } else {
-          say.textContent = out.error || 'That did not get through. Try again shortly.';
-          say.className = 'say bad';
-        }
-      } catch (err) {
-        say.textContent = 'No connection. Try again shortly.';
-        say.className = 'say bad';
-      }
-      send.disabled = false; send.textContent = 'Send it';
+        var r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        var out = await r.json().catch(function () { return {}; });
+        if (r.ok && out.ok) { form.reset(); say.textContent = 'Sent. Thank you.'; say.className = 'say good'; setTimeout(function () { dlg.close(); }, 2200); }
+        else { say.textContent = out.error || 'That did not get through. Try again shortly.'; say.className = 'say bad'; }
+      } catch (err) { say.textContent = 'No connection. Try again shortly.'; say.className = 'say bad'; }
+      send.disabled = false; send.textContent = 'Send';
     });
   })();
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 70); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-  }
-</script>
 
-<script>
-  // THE DOOR. The word goes to /api/beta; the link comes back, and only then does the
-  // page go to TestFlight.
-  (function () {
-    var f = document.getElementById('betaDoor'); if (!f) return;
-    f.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var say = document.getElementById('betaSay'), w = document.getElementById('betaWord').value;
-      say.textContent = 'One moment…';
-      fetch('/api/beta?word=' + encodeURIComponent(w)).then(function (r) { return r.json(); }).then(function (d) {
-        if (d.ok && d.link) { say.textContent = 'Opening TestFlight.'; location.href = d.link; }
-        else { say.textContent = d.error || 'That is not the word.'; }
-      }).catch(function () { say.textContent = 'Could not reach the door. Try again in a moment.'; });
-    });
-  })();
+  // THE DOOR. The word goes to /api/beta; the link comes back, and only then does the page go to TestFlight.
+  document.getElementById('betaDoor').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var say = document.getElementById('betaSay'), w = document.getElementById('betaWord').value;
+    say.textContent = 'One moment…';
+    fetch('/api/beta?word=' + encodeURIComponent(w)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.ok && d.link) { say.textContent = 'Opening TestFlight.'; location.href = d.link; }
+      else { say.textContent = d.error || 'That is not the word.'; }
+    }).catch(function () { say.textContent = 'Could not reach the door. Try again in a moment.'; });
+  });
 </script>
 </body>
 </html>
