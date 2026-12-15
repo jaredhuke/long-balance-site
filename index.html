@@ -517,7 +517,8 @@
       b.addEventListener('click', function () { say.textContent = ''; say.className = 'say'; dlg.showModal(); dlg.querySelector('#l-name').focus(); });
     });
     // the support page sends people here with /#contact
-    if (location.hash === '#contact') document.getElementById('contact').click();
+    var asked = function () { if (location.hash === '#contact' && !dlg.open) document.getElementById('contact').click(); };
+    window.addEventListener('hashchange', asked); asked();
     dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
