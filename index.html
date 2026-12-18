@@ -372,7 +372,7 @@
 <section class="wrap door" id="beta" aria-labelledby="beta-h">
   <div class="stack">
     <h2 id="beta-h">Come in from the cold early.</h2>
-    <p class="lede">Survive is in beta with a small group while it is being finished. If you were given the word, type it here and TestFlight will open.</p>
+    <p class="lede">Survive is in beta with a small group while it is being finished. If you were given the word, type it here and leave your email: an invitation comes by TestFlight.</p>
   </div>
   <div>
     <form id="betaDoor">
@@ -535,13 +535,18 @@
     });
   })();
 
-  // THE DOOR. The word goes to /api/beta; the link comes back, and only then does the page go to TestFlight.
+  // THE DOOR. The word goes to /api/beta; if it is right, the letter opens so the visitor can leave an email for an invitation.
   document.getElementById('betaDoor').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var say = document.getElementById('betaSay'), w = document.getElementById('betaWord').value;
     say.textContent = 'One moment…';
     fetch('/api/beta?word=' + encodeURIComponent(w)).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.ok && d.link) { say.textContent = 'Opening TestFlight.'; location.href = d.link; }
+      if (d.ok) {
+        say.textContent = 'That is the word. Leave your email and Jared will send you the TestFlight invitation.';
+        document.getElementById('contact').click();
+        var note = document.getElementById('note'); if (!note.value.trim()) note.value = 'I have the beta word. Please send me a TestFlight invitation.';
+        document.getElementById('l-mail').focus();
+      }
       else { say.textContent = d.error || 'That is not the word.'; }
     }).catch(function () { say.textContent = 'Could not reach the door. Try again in a moment.'; });
   });
