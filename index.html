@@ -139,9 +139,9 @@
 
   /* vision */
   .room .wrap{margin-bottom:44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-  .room .pair{display:grid;grid-template-columns:3fr 2fr;gap:14px;padding-inline:14px}
+  .room .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-inline:14px}
   .room figure{margin:0}
-  .room img{width:100%;height:clamp(240px,38vw,640px);object-fit:cover;border-radius:14px}
+  .room img{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:14px}
   figcaption{margin-top:12px;color:var(--ash);font-size:16px}
 
   /* buy one, get all */
@@ -188,6 +188,7 @@
     .fine{grid-template-columns:minmax(0,1fr)}
     .coal .wrap{margin-top:-90px}
     .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+    .room .trio{grid-template-columns:minmax(0,1fr);gap:28px}
     .four .pad,.four .phone{width:min(100%,220px)}
     .four .phone{width:min(74%,150px)}
   }
@@ -204,9 +205,8 @@
     .stage>img{height:360px}
     .after .btn{width:100%}
     .land{grid-template-columns:minmax(0,1fr)}
-    .room .pair{grid-template-columns:minmax(0,1fr);gap:28px;padding-inline:0}
-    .room img{aspect-ratio:4/3}
-    .room img{border-radius:0;height:auto}
+    .room .trio{padding-inline:0}
+    .room img{border-radius:0}
     .room figcaption{padding-inline:var(--gut)}
     .coal video{min-height:0;height:110vw}
   }
@@ -338,11 +338,12 @@
 <section class="room" aria-labelledby="room-h">
   <div class="wrap">
     <h2 id="room-h">Put the camp on your table. Then stand in it.</h2>
-    <p class="lede">On Apple Vision Pro your settlement sits in the room at the size you set. Step inside and the palisade goes up around you.</p>
+    <p class="lede">On Apple Vision Pro the game opens as a big window in your room. Set the camp on your table at the size you choose, or step inside it, and the window comes with you.</p>
   </div>
-  <div class="pair">
-    <figure><img src="/s/vision-table.jpg" width="1700" height="720" loading="lazy" style="-webkit-mask-image:linear-gradient(transparent 0,#000 16%);mask-image:linear-gradient(transparent 0,#000 16%)" alt="A snow-covered settlement in miniature: huts, kilns, drying racks and a wattle pen of goats."><figcaption>The camp in miniature</figcaption></figure>
-    <figure><img src="/s/vision-camp.jpg" width="1800" height="1013" loading="lazy" alt="Standing on the ground inside the camp, with huts, a drying rack and the palisade all around."><figcaption>The same camp from inside the wall</figcaption></figure>
+  <div class="trio">
+    <figure><img src="/s/avp-window.jpg" width="1800" height="1013" loading="lazy" alt="A living room with the game's big window open on the wall: the day's work beside a forested valley."><figcaption>The big window in your room</figcaption></figure>
+    <figure><img src="/s/avp-table.jpg" width="1800" height="1013" loading="lazy" alt="The camp in miniature, trees and all, standing on the coffee table in front of the game's window."><figcaption>The camp on your table, the window behind it</figcaption></figure>
+    <figure><img src="/s/avp-inside.jpg" width="1800" height="1013" loading="lazy" alt="Standing in the forest at the camp, with the keeper close by and the game's window floating among the trees."><figcaption>Standing in the camp, the window with you</figcaption></figure>
   </div>
 </section>
 
@@ -359,7 +360,7 @@
       <li class="mac"><img src="/s/on-mac.jpg" width="1440" height="900" loading="lazy" alt="The game on Mac: the night report of day one over the forest."><p>Mac</p></li>
       <li class="pad"><img src="/s/on-ipad.jpg" width="1100" height="1467" loading="lazy" alt="The game on iPad: the day’s work listed beside a settlement in snow."><p>iPad</p></li>
       <li class="phone"><img src="/s/on-iphone.jpg" width="720" height="1564" loading="lazy" alt="The game on iPhone: a settlement in snow and a warning about the cold."><p>iPhone</p></li>
-      <li class="vision"><img src="/s/vision-camp.jpg" width="1800" height="1013" loading="lazy" alt="The game on Apple Vision Pro: standing inside the camp."><p>Apple Vision Pro</p></li>
+      <li class="vision"><img src="/s/avp-table.jpg" width="1800" height="1013" loading="lazy" alt="The game on Apple Vision Pro: the big window in a room, with the camp in miniature on the table."><p>Apple Vision Pro</p></li>
     </ul>
     <div class="fine">
       <p>No subscription, no advertising and no account. Your lives are yours.</p>
