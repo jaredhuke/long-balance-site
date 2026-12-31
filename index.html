@@ -90,6 +90,8 @@
   .stage .ends{position:absolute;left:5%;right:5%;top:64%;display:flex;justify-content:space-between;font-size:15px;text-shadow:0 1px 6px #000}
   .stage .left{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 20px;font-family:var(--text);font-size:clamp(20px,2.3vw,30px);line-height:1.3;
     background:linear-gradient(0deg,rgba(6,6,7,.86),transparent)}
+  .stage.night .left{position:relative;padding:20px 24px;background:var(--night)}
+  .stage .left .btn{margin-top:16px}
   .tasks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
   .task{display:flex;flex-direction:column;justify-content:space-between;gap:14px;text-align:left;min-height:104px;padding:14px 16px;border-radius:10px;border:1px solid var(--edge);
     background:var(--earth);color:var(--bone);font:500 16px/1.3 var(--ui);cursor:pointer;transition:background .15s,border-color .15s}
@@ -260,12 +262,14 @@
     </svg>
     <div id="sun" aria-hidden="true"></div>
     <div class="ends" aria-hidden="true"><span>dawn</span><span>dusk</span></div>
-    <p class="left" id="told" role="status" aria-live="polite">12.5 hours left. Choose what to do with them.</p>
+    <div class="left" id="day-result">
+      <p id="told" role="status" aria-live="polite">12.5 hours left. Choose what to do with them.</p>
+      <button class="btn quiet" id="again" type="button" hidden>Try another day</button>
+    </div>
   </div>
   <div class="tasks" id="tasks" role="group" aria-label="Work for the first day"></div>
   <div class="after">
     <button class="btn" id="pass" type="button">Let the day pass</button>
-    <button class="btn quiet" id="again" type="button" hidden>Try another day</button>
     <p class="dim">These are the game’s own hours for a first day. The game also charges you for every step of the walk, and a coal never owes you a flame.</p>
   </div>
 </section>
@@ -463,6 +467,7 @@
       });
     });
     function draw() {
+      stage.classList.toggle('night', night);
       var t = night ? 1 : total() / DAY, p = at(t);
       work.forEach(function (w) { w.b.setAttribute('aria-pressed', on[w.k] ? 'true' : 'false'); });
       sun.style.left = p.x / 10 + '%'; sun.style.top = p.y / 300 * 60 + '%'; sun.style.opacity = night ? 0 : 1;
@@ -482,8 +487,10 @@
       var b = on.shelter && on.forage ? 'You have eaten, and the rain stays off you.' : on.shelter ? 'The rain stays off you. You sleep on hunger.' : on.forage ? 'You have eaten. You sleep in the open, in the rain.' : 'You sleep in the open, on hunger.';
       told.textContent = a + ' ' + b;
       $('again').hidden = false; $('pass').hidden = true; $('again').focus({ preventScroll: true });
+      // Keep the live outcome and its focused retry control visible together.
+      $('day-result').scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
-    $('again').addEventListener('click', function () { reset(); box.firstChild.focus({ preventScroll: true }); });
+    $('again').addEventListener('click', function () { reset(); box.firstChild.focus({ preventScroll: true }); box.firstChild.scrollIntoView({ block: 'nearest', behavior: 'instant' }); });
     draw();
   })();
 
